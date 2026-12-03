@@ -2,46 +2,73 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#1b2f8a" />
   <title>Kumi University | Official Noticeboard</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="download.png" />
   <link rel="apple-touch-icon" href="download.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --primary: #1b2f8a;
-      --primary-dark: #111e5c;
-      --sky-blue: #b4e1f7;
+      --primary-light: #2b44b8;
+      --primary-dark: #0f1c59;
+      --sky-blue: #bae6fd;
       --accent: #facc15;
-      --bg: #f4f7fb;
+      --accent-hover: #eab308;
+      --bg: #f1f5f9;
       --card-bg: #ffffff;
-      --text-main: #1e293b;
+      --text-main: #0f172a;
+      --text-body: #334155;
       --text-muted: #64748b;
       --urgent: #dc2626;
-      --border: #dbeafe;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08);
+      --radius: 14px;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
       background-color: var(--bg);
       color: var(--text-main);
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    /* Offline Banner */
+    .offline-bar {
+      display: none;
+      background: #0f172a;
+      color: #fde047;
+      text-align: center;
+      padding: 0.45rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .offline-bar.visible {
+      display: block;
     }
 
     /* Header */
     header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--primary-light) 100%);
       color: white;
-      padding: 1.25rem 1rem;
+      padding: 1.25rem 1rem 2.75rem;
       border-bottom: 4px solid var(--accent);
-      box-shadow: 0 3px 12px rgba(17, 30, 92, 0.18);
+      position: relative;
     }
 
     .header-container {
@@ -63,61 +90,99 @@
     .logo-wrapper {
       background: #ffffff;
       padding: 6px 8px;
-      border-radius: 10px;
-      border: 2px solid var(--sky-blue);
+      border-radius: 12px;
+      border: 2px solid var(--accent);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
       flex-shrink: 0;
     }
 
     .logo-wrapper img {
-      height: 64px;
+      height: 62px;
       width: auto;
       display: block;
       object-fit: contain;
     }
 
     .brand-text h1 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: 0.3px;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
       line-height: 1.2;
     }
 
     .brand-text .subtitle {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--sky-blue);
       margin-top: 2px;
+      font-weight: 500;
     }
 
     .brand-text .motto {
-      font-size: 0.75rem;
+      display: inline-block;
+      font-size: 0.72rem;
       color: var(--accent);
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      margin-top: 3px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      margin-top: 4px;
       text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
     }
 
     .btn {
-      padding: 0.55rem 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.6rem 1.1rem;
       border: none;
-      border-radius: 6px;
-      font-weight: 600;
+      border-radius: 10px;
+      font-weight: 700;
       cursor: pointer;
       transition: all 0.2s ease;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
+      text-decoration: none;
+      user-select: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
     }
 
     .btn-accent {
       background-color: var(--accent);
       color: #0f172a;
+      box-shadow: 0 2px 8px rgba(250, 204, 21, 0.35);
     }
 
     .btn-accent:hover {
-      background-color: #eab308;
+      background-color: var(--accent-hover);
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.24);
     }
 
     .btn-primary {
@@ -129,11 +194,25 @@
       background-color: var(--primary-dark);
     }
 
+    .btn-ghost {
+      background: #f1f5f9;
+      color: var(--text-body);
+      padding: 0.42rem 0.75rem;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .btn-ghost:hover {
+      background: #e2e8f0;
+      color: var(--primary);
+    }
+
     .btn-danger {
       background-color: #fee2e2;
       color: var(--urgent);
-      padding: 0.35rem 0.75rem;
+      padding: 0.42rem 0.75rem;
       font-size: 0.8rem;
+      border-radius: 8px;
     }
 
     .btn-danger:hover {
@@ -144,8 +223,105 @@
     /* Main Container */
     main {
       max-width: 960px;
-      margin: 2rem auto;
+      margin: -1.65rem auto 2rem;
       padding: 0 1rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Search & Filter Card */
+    .controls-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+
+    .search-wrapper {
+      position: relative;
+      margin-bottom: 0.9rem;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 0.75rem 1rem 0.75rem 2.6rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #f8fafc;
+      color: var(--text-main);
+      transition: all 0.2s ease;
+    }
+
+    .search-box:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(27, 47, 138, 0.12);
+    }
+
+    .filter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .filter-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab {
+      padding: 0.45rem 0.95rem;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.83rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .tab:hover {
+      border-color: #cbd5e1;
+      color: var(--text-main);
+    }
+
+    .tab.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(27, 47, 138, 0.25);
+    }
+
+    .notice-count {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
     }
 
     /* Login Box & Admin Panel */
@@ -153,16 +329,37 @@
       display: none;
       background: white;
       border: 2px solid var(--primary);
-      border-radius: 10px;
+      border-radius: var(--radius);
       padding: 1.5rem;
-      margin-bottom: 2rem;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-md);
+      animation: slideDown 0.22s ease-out;
     }
 
-    .panel-box h2 {
-      margin-bottom: 1rem;
-      font-size: 1.2rem;
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-header h2 {
+      font-size: 1.15rem;
       color: var(--primary);
+      font-weight: 800;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
     }
 
     .form-group {
@@ -171,175 +368,411 @@
 
     .form-group label {
       display: block;
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 0.35rem;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
+      color: var(--text-main);
     }
 
     .form-group input,
     .form-group select,
     .form-group textarea {
       width: 100%;
+      padding: 0.65rem 0.85rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 0.92rem;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .file-drop-area {
+      border: 2px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: center;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .file-drop-area:hover {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .file-drop-area input[type="file"] {
+      display: none;
+    }
+
+    .file-drop-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary);
+      cursor: pointer;
+      display: block;
+    }
+
+    .file-drop-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .attachment-preview {
+      display: none;
+      margin-top: 0.75rem;
       padding: 0.65rem;
-      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+      border-radius: 9px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .attachment-preview.active {
+      display: flex;
+    }
+
+    .preview-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      overflow: hidden;
+    }
+
+    .preview-thumb {
+      width: 48px;
+      height: 48px;
       border-radius: 6px;
-      font-size: 0.95rem;
+      object-fit: cover;
+      border: 1px solid #cbd5e1;
+      flex-shrink: 0;
+    }
+
+    .preview-name {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .checkbox-group {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
+      gap: 0.55rem;
+      margin-bottom: 1.1rem;
       font-size: 0.9rem;
-      font-weight: 600;
-    }
-
-    /* Controls: Search & Filters */
-    .controls {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .search-box {
-      width: 100%;
-      padding: 0.75rem 1rem;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 1rem;
-      background: white;
-    }
-
-    .search-box:focus {
-      outline: 2px solid var(--primary);
-      border-color: transparent;
-    }
-
-    .filter-tabs {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .tab {
-      padding: 0.45rem 0.95rem;
-      border-radius: 20px;
-      border: 1px solid #cbd5e1;
-      background: white;
-      color: var(--text-muted);
+      font-weight: 700;
+      color: var(--urgent);
       cursor: pointer;
-      font-size: 0.85rem;
-      font-weight: 600;
     }
 
-    .tab.active {
-      background: var(--primary);
-      color: white;
-      border-color: var(--primary);
+    .checkbox-group input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--urgent);
+      cursor: pointer;
     }
 
     /* Announcement Cards */
     .feed {
       display: grid;
-      gap: 1.2rem;
+      gap: 1.15rem;
     }
 
     .card {
       background: var(--card-bg);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: var(--radius);
       padding: 1.4rem;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
     }
 
     .card.urgent {
-      border-left: 5px solid var(--urgent);
-      background-color: #fffafb;
+      border: 1.5px solid #fecaca;
+      border-left: 6px solid var(--urgent);
+      background: linear-gradient(to right, #fffafa, #ffffff 35%);
     }
 
     .card-header {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 1rem;
-      margin-bottom: 0.6rem;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    .badges {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
     }
 
     .badge {
-      display: inline-block;
-      padding: 0.25rem 0.65rem;
-      border-radius: 6px;
-      font-size: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.7rem;
+      border-radius: 7px;
+      font-size: 0.73rem;
       font-weight: 700;
+      letter-spacing: 0.3px;
       text-transform: uppercase;
       background: #e0f2fe;
-      color: var(--primary);
+      color: #0369a1;
     }
 
+    .badge[data-cat="Academics"] { background: #e0e7ff; color: #1e40af; }
+    .badge[data-cat="Guild & Events"] { background: #f3e8ff; color: #6b21a8; }
+    .badge[data-cat="Finance"] { background: #dcfce7; color: #166534; }
+    .badge[data-cat="Sports"] { background: #ffedd5; color: #9a3412; }
+    .badge[data-cat="General"] { background: #f1f5f9; color: #334155; }
+
     .badge.urgent-badge {
-      background: #fee2e2;
-      color: var(--urgent);
-      margin-left: 0.4rem;
+      background: var(--urgent);
+      color: #ffffff;
     }
 
     .date {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
+      font-weight: 600;
       color: var(--text-muted);
     }
 
     .card h3 {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
+      font-weight: 800;
       margin-bottom: 0.5rem;
-      color: #0f172a;
+      color: var(--text-main);
+      line-height: 1.35;
     }
 
-    .card p {
-      color: #334155;
-      font-size: 0.96rem;
+    .card-content {
+      color: var(--text-body);
+      font-size: 0.95rem;
       white-space: pre-line;
     }
 
-    .card-footer {
+    /* Image Attachment Box */
+    .image-attachment {
       margin-top: 1rem;
-      padding-top: 0.75rem;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+
+    .image-attachment img {
+      width: 100%;
+      max-height: 440px;
+      object-fit: contain;
+      display: block;
+      cursor: zoom-in;
+      background: #0f172a08;
+    }
+
+    .media-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 0.85rem;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .media-caption {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 65%;
+    }
+
+    /* PDF Attachment Box */
+    .pdf-attachment {
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      padding: 0.8rem 1rem;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pdf-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .pdf-icon {
+      background: #fee2e2;
+      color: #dc2626;
+      font-weight: 800;
+      font-size: 0.72rem;
+      padding: 0.35rem 0.5rem;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+
+    .pdf-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .attachment-btns {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .card-footer {
+      margin-top: 1.1rem;
+      padding-top: 0.8rem;
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.85rem;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      font-size: 0.83rem;
       color: var(--text-muted);
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
     }
 
     .empty-state {
       text-align: center;
-      padding: 3rem 1rem;
+      padding: 3.5rem 1.5rem;
       color: var(--text-muted);
       background: white;
+      border-radius: var(--radius);
+      border: 1.5px dashed #cbd5e1;
+      font-weight: 500;
+    }
+
+    /* Fullscreen Image Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.92);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      border-radius: 8px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      background: white;
+      color: #0f172a;
+      border: none;
+      border-radius: 99px;
+      padding: 0.45rem 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: white;
+      padding: 0.75rem 1.2rem;
       border-radius: 10px;
-      border: 1px dashed #cbd5e1;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transform: translateY(15px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     footer {
       text-align: center;
-      padding: 2rem 1rem;
+      padding: 2rem 1rem 3rem;
       color: var(--text-muted);
       font-size: 0.85rem;
-      margin-top: 3rem;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
       .logo-wrapper img {
-        height: 52px;
+        height: 50px;
       }
       .brand-text h1 {
-        font-size: 1.25rem;
+        font-size: 1.2rem;
+      }
+      .card {
+        padding: 1.15rem;
       }
     }
   </style>
 </head>
 <body>
+
+  <div id="offlineBar" class="offline-bar">You are offline — showing cached notices</div>
 
   <header>
     <div class="header-container">
@@ -350,53 +783,67 @@
         <div class="brand-text">
           <h1>Kumi University Noticeboard</h1>
           <p class="subtitle">Official Campus Announcements &amp; Student Updates</p>
-          <p class="motto">Godliness &amp; Excellence for Servanthood</p>
+          <span class="motto">Godliness &amp; Excellence for Servanthood</span>
         </div>
       </div>
-      <button id="adminToggleBtn" class="btn btn-accent">Admin Login</button>
+      <div class="header-actions">
+        <button id="installAppBtn" class="btn btn-outline-light" style="display: none;">Install App</button>
+        <button id="adminToggleBtn" class="btn btn-accent">Admin Login</button>
+      </div>
     </div>
   </header>
 
   <main>
     <!-- Admin Login Form -->
     <section id="loginPanel" class="panel-box">
-      <h2>Staff / Admin Sign In</h2>
+      <div class="panel-header">
+        <h2>Staff / Admin Sign In</h2>
+        <button type="button" class="btn btn-ghost" onclick="document.getElementById('loginPanel').style.display='none'">Close</button>
+      </div>
       <form id="loginForm">
-        <div class="form-group">
-          <label for="adminEmail">Admin Email</label>
-          <input type="email" id="adminEmail" placeholder="admin@kumiu.ac.ug" required />
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="adminEmail">Admin Email</label>
+            <input type="email" id="adminEmail" placeholder="admin@kumiu.ac.ug" required />
+          </div>
+          <div class="form-group">
+            <label for="adminPassword">Password</label>
+            <input type="password" id="adminPassword" placeholder="Enter password" required />
+          </div>
         </div>
-        <div class="form-group">
-          <label for="adminPassword">Password</label>
-          <input type="password" id="adminPassword" placeholder="Enter password" required />
-        </div>
-        <button type="submit" class="btn btn-primary">Sign In</button>
+        <button type="submit" class="btn btn-primary">Sign In to Dashboard</button>
       </form>
     </section>
 
-    <!-- Admin Post Form -->
+    <!-- Admin Post / Edit Form -->
     <section id="adminPanel" class="panel-box">
-      <h2>Post a New Announcement</h2>
+      <div class="panel-header">
+        <h2 id="formHeading">Post a New Announcement</h2>
+        <button type="button" id="cancelEditBtn" class="btn btn-ghost" style="display: none;">Cancel Edit</button>
+      </div>
       <form id="announcementForm">
+        <input type="hidden" id="editId" value="" />
         <div class="form-group">
           <label for="title">Announcement Title</label>
           <input type="text" id="title" placeholder="e.g., End of Semester Examination Timetable" required />
         </div>
 
-        <div class="form-group">
-          <label for="category">Category / Department</label>
-          <select id="category">
-            <option value="Academics">Academics</option>
-            <option value="Guild & Events">Guild &amp; Events</option>
-            <option value="Finance">Finance &amp; Fees</option>
-            <option value="Sports">Sports &amp; Clubs</option>
-            <option value="General">General Notice</option>
-          </select>
-        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="category">Category / Department</label>
+            <select id="category">
+              <option value="Academics">Academics</option>
+              <option value="Guild & Events">Guild &amp; Events</option>
+              <option value="Finance">Finance &amp; Fees</option>
+              <option value="Sports">Sports &amp; Clubs</option>
+              <option value="General">General Notice</option>
+            </select>
+          </div>
 
-        <div class="form-group">
-          <label for="author">Posted By</label>
-          <input type="text" id="author" placeholder="e.g., Office of the Academic Registrar" required />
+          <div class="form-group">
+            <label for="author">Posted By</label>
+            <input type="text" id="author" placeholder="e.g., Office of the Academic Registrar" required />
+          </div>
         </div>
 
         <div class="form-group">
@@ -404,30 +851,57 @@
           <textarea id="content" rows="4" placeholder="Write the full announcement here..." required></textarea>
         </div>
 
-        <div class="checkbox-group">
-          <input type="checkbox" id="isUrgent" />
-          <label for="isUrgent">Mark as Urgent / Pin to Top</label>
+        <div class="form-group">
+          <label>Attach Poster Image or PDF Document (Optional)</label>
+          <div class="file-drop-area" onclick="document.getElementById('attachmentFile').click()">
+            <input type="file" id="attachmentFile" accept="image/png,image/jpeg,image/webp,application/pdf" />
+            <span class="file-drop-label">+ Click to choose Image Flyer or PDF Timetable</span>
+            <p class="file-drop-hint">Supports JPG, PNG, WEBP, or PDF (Max 10MB)</p>
+          </div>
+
+          <div id="attachmentPreview" class="attachment-preview">
+            <div class="preview-info">
+              <img id="previewThumb" class="preview-thumb" src="" alt="Preview" style="display: none;" />
+              <span id="previewBadge" class="pdf-icon" style="display: none;">PDF</span>
+              <span id="previewName" class="preview-name">filename.pdf</span>
+            </div>
+            <button type="button" class="btn btn-danger" id="removeAttachmentBtn">Remove</button>
+          </div>
         </div>
+
+        <label class="checkbox-group" for="isUrgent">
+          <input type="checkbox" id="isUrgent" />
+          <span>Mark as Urgent / Pin to Top</span>
+        </label>
 
         <button type="submit" class="btn btn-primary" id="publishBtn">Publish Announcement</button>
       </form>
     </section>
 
     <!-- Search & Category Filters -->
-    <section class="controls">
-      <input
-        type="text"
-        id="searchInput"
-        class="search-box"
-        placeholder="Search announcements by keyword or office..."
-      />
-      <div class="filter-tabs" id="filterTabs">
-        <button class="tab active" data-cat="All">All</button>
-        <button class="tab" data-cat="Academics">Academics</button>
-        <button class="tab" data-cat="Guild & Events">Guild &amp; Events</button>
-        <button class="tab" data-cat="Finance">Finance</button>
-        <button class="tab" data-cat="Sports">Sports</button>
-        <button class="tab" data-cat="General">General</button>
+    <section class="controls-card">
+      <div class="search-wrapper">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-box"
+          placeholder="Search notices by keyword, department, or office..."
+        />
+      </div>
+      <div class="filter-bar">
+        <div class="filter-tabs" id="filterTabs">
+          <button class="tab active" data-cat="All">All</button>
+          <button class="tab" data-cat="Academics">Academics</button>
+          <button class="tab" data-cat="Guild & Events">Guild &amp; Events</button>
+          <button class="tab" data-cat="Finance">Finance</button>
+          <button class="tab" data-cat="Sports">Sports</button>
+          <button class="tab" data-cat="General">General</button>
+        </div>
+        <span class="notice-count" id="noticeCount">0 notices</span>
       </div>
     </section>
 
@@ -437,12 +911,20 @@
     </section>
   </main>
 
+  <!-- Fullscreen Image Lightbox -->
+  <div id="lightbox" class="lightbox" onclick="this.classList.remove('open')">
+    <button type="button" class="lightbox-close">Close &times;</button>
+    <img id="lightboxImg" src="" alt="Full Flyer" />
+  </div>
+
+  <div id="toast" class="toast">Copied to clipboard!</div>
+
   <footer>
     &copy; 2026 Kumi University Digital Noticeboard &bull; Kumi, Uganda<br />
     <em>"Godliness &amp; Excellence for Servanthood"</em>
   </footer>
 
-  <!-- Register PWA Service Worker -->
+  <!-- PWA Service Worker, Install Prompt & Online Status -->
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
@@ -451,15 +933,45 @@
         });
       });
     }
+
+    let deferredPrompt = null;
+    const installBtn = document.getElementById("installAppBtn");
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.style.display = "inline-flex";
+    });
+
+    installBtn.addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBtn.style.display = "none";
+    });
+
+    window.addEventListener("appinstalled", () => {
+      installBtn.style.display = "none";
+    });
+
+    const offlineBar = document.getElementById("offlineBar");
+    function updateOnlineStatus() {
+      offlineBar.classList.toggle("visible", !navigator.onLine);
+    }
+    window.addEventListener("online", updateOnlineStatus);
+    window.addEventListener("offline", updateOnlineStatus);
+    updateOnlineStatus();
   </script>
 
-  <!-- Firebase SDKs -->
+  <!-- Firebase SDKs (Firestore, Auth, Storage) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import {
       getFirestore,
       collection,
       addDoc,
+      updateDoc,
       deleteDoc,
       doc,
       onSnapshot,
@@ -473,6 +985,12 @@
       signOut,
       onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getStorage,
+      ref,
+      uploadBytes,
+      getDownloadURL
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyAMC2VTcsqRIJiPNCbOpVDOR3jJXVmWB0A",
@@ -486,14 +1004,90 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
     const auth = getAuth(app);
+    const storage = getStorage(app);
 
     let currentUser = null;
     let selectedCategory = "All";
     let allAnnouncements = [];
+    let existingAttachment = null;
 
     const loginPanel = document.getElementById("loginPanel");
     const adminPanel = document.getElementById("adminPanel");
     const adminToggleBtn = document.getElementById("adminToggleBtn");
+    const editIdInput = document.getElementById("editId");
+    const formHeading = document.getElementById("formHeading");
+    const publishBtn = document.getElementById("publishBtn");
+    const cancelEditBtn = document.getElementById("cancelEditBtn");
+
+    const attachmentInput = document.getElementById("attachmentFile");
+    const attachmentPreview = document.getElementById("attachmentPreview");
+    const previewThumb = document.getElementById("previewThumb");
+    const previewBadge = document.getElementById("previewBadge");
+    const previewName = document.getElementById("previewName");
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    window.openLightbox = (src) => {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    };
+
+    // Student attachment download handler
+    window.downloadAttachment = async (url, filename = "kumi-notice-attachment") => {
+      showToast("Downloading file...");
+      try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error("Network response not ok");
+        const blob = await response.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = blobUrl;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
+        showToast("Download started");
+      } catch (_) {
+        // Fallback if browser/CORS blocks direct blob download
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+    };
+
+    attachmentInput.addEventListener("change", () => {
+      const file = attachmentInput.files[0];
+      if (!file) return;
+
+      if (file.size > 10 * 1024 * 1024) {
+        alert("File is too large. Please select an image or PDF under 10MB.");
+        attachmentInput.value = "";
+        return;
+      }
+
+      existingAttachment = null;
+      attachmentPreview.classList.add("active");
+      previewName.textContent = file.name;
+
+      if (file.type.startsWith("image/")) {
+        previewThumb.src = URL.createObjectURL(file);
+        previewThumb.style.display = "block";
+        previewBadge.style.display = "none";
+      } else {
+        previewThumb.style.display = "none";
+        previewBadge.style.display = "inline-block";
+      }
+    });
+
+    document.getElementById("removeAttachmentBtn").addEventListener("click", () => {
+      attachmentInput.value = "";
+      existingAttachment = null;
+      attachmentPreview.classList.remove("active");
+    });
 
     onAuthStateChanged(auth, (user) => {
       currentUser = user;
@@ -504,6 +1098,7 @@
       } else {
         adminPanel.style.display = "none";
         adminToggleBtn.textContent = "Admin Login";
+        resetAdminForm();
       }
       renderAnnouncements();
     });
@@ -511,6 +1106,7 @@
     adminToggleBtn.addEventListener("click", async () => {
       if (currentUser) {
         await signOut(auth);
+        showToast("Signed out");
       } else {
         loginPanel.style.display = loginPanel.style.display === "block" ? "none" : "block";
       }
@@ -523,6 +1119,7 @@
       try {
         await signInWithEmailAndPassword(auth, email, password);
         document.getElementById("loginForm").reset();
+        showToast("Welcome back, Admin");
       } catch (err) {
         alert("Login failed: " + err.message);
       }
@@ -538,47 +1135,143 @@
     }, (error) => {
       console.error("Firestore error:", error);
       document.getElementById("announcementsFeed").innerHTML =
-        `<div class="empty-state">Could not load announcements. Check your Firestore rules.</div>`;
+        `<div class="empty-state">Could not load announcements. Check your connection or Firestore rules.</div>`;
     });
+
+    function resetAdminForm() {
+      document.getElementById("announcementForm").reset();
+      editIdInput.value = "";
+      existingAttachment = null;
+      attachmentPreview.classList.remove("active");
+      formHeading.textContent = "Post a New Announcement";
+      publishBtn.textContent = "Publish Announcement";
+      cancelEditBtn.style.display = "none";
+    }
+
+    cancelEditBtn.addEventListener("click", resetAdminForm);
 
     document.getElementById("announcementForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const btn = document.getElementById("publishBtn");
-      btn.disabled = true;
-      btn.textContent = "Publishing...";
+      const editId = editIdInput.value;
+      const file = attachmentInput.files[0];
 
-      const today = new Date().toLocaleDateString("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric"
-      });
+      publishBtn.disabled = true;
+      publishBtn.textContent = file ? "Uploading file..." : (editId ? "Updating..." : "Publishing...");
 
       try {
-        await addDoc(collection(db, "announcements"), {
+        let attachmentData = existingAttachment || {
+          attachmentUrl: "",
+          attachmentType: "",
+          attachmentName: ""
+        };
+
+        if (file) {
+          const safeName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
+          const storageRef = ref(storage, `announcements/${safeName}`);
+          await uploadBytes(storageRef, file);
+          const downloadUrl = await getDownloadURL(storageRef);
+
+          attachmentData = {
+            attachmentUrl: downloadUrl,
+            attachmentType: file.type === "application/pdf" ? "pdf" : "image",
+            attachmentName: file.name
+          };
+        }
+
+        const payload = {
           title: document.getElementById("title").value.trim(),
           category: document.getElementById("category").value,
           author: document.getElementById("author").value.trim(),
           content: document.getElementById("content").value.trim(),
           urgent: document.getElementById("isUrgent").checked,
-          date: today,
-          createdAt: serverTimestamp()
-        });
-        document.getElementById("announcementForm").reset();
+          ...attachmentData
+        };
+
+        if (editId) {
+          await updateDoc(doc(db, "announcements", editId), payload);
+          showToast("Announcement updated");
+        } else {
+          const today = new Date().toLocaleDateString("en-US", {
+            month: "short",
+            day: "numeric",
+            year: "numeric"
+          });
+          await addDoc(collection(db, "announcements"), {
+            ...payload,
+            date: today,
+            createdAt: serverTimestamp()
+          });
+          showToast("Announcement published");
+        }
+        resetAdminForm();
       } catch (err) {
-        alert("Error publishing: " + err.message);
+        alert("Error saving announcement: " + err.message);
       } finally {
-        btn.disabled = false;
-        btn.textContent = "Publish Announcement";
+        publishBtn.disabled = false;
+        publishBtn.textContent = editIdInput.value ? "Update Announcement" : "Publish Announcement";
       }
     });
+
+    window.editAnnouncement = (id) => {
+      const post = allAnnouncements.find((p) => p.id === id);
+      if (!post) return;
+      editIdInput.value = post.id;
+      document.getElementById("title").value = post.title || "";
+      document.getElementById("category").value = post.category || "General";
+      document.getElementById("author").value = post.author || "";
+      document.getElementById("content").value = post.content || "";
+      document.getElementById("isUrgent").checked = Boolean(post.urgent);
+
+      if (post.attachmentUrl) {
+        existingAttachment = {
+          attachmentUrl: post.attachmentUrl,
+          attachmentType: post.attachmentType || "image",
+          attachmentName: post.attachmentName || "Attachment"
+        };
+        attachmentPreview.classList.add("active");
+        previewName.textContent = existingAttachment.attachmentName;
+        if (existingAttachment.attachmentType === "image") {
+          previewThumb.src = existingAttachment.attachmentUrl;
+          previewThumb.style.display = "block";
+          previewBadge.style.display = "none";
+        } else {
+          previewThumb.style.display = "none";
+          previewBadge.style.display = "inline-block";
+        }
+      } else {
+        existingAttachment = null;
+        attachmentPreview.classList.remove("active");
+      }
+
+      formHeading.textContent = "Edit Announcement";
+      publishBtn.textContent = "Update Announcement";
+      cancelEditBtn.style.display = "inline-flex";
+      adminPanel.scrollIntoView({ behavior: "smooth" });
+    };
 
     window.deleteAnnouncement = async (id) => {
       if (confirm("Are you sure you want to delete this announcement?")) {
         try {
           await deleteDoc(doc(db, "announcements", id));
+          showToast("Announcement deleted");
         } catch (err) {
           alert("Error deleting: " + err.message);
         }
+      }
+    };
+
+    window.shareAnnouncement = async (id) => {
+      const post = allAnnouncements.find((p) => p.id === id);
+      if (!post) return;
+      const linkLine = post.attachmentUrl ? `\n\nAttachment: ${post.attachmentUrl}` : "";
+      const shareText = `*KUMI UNIVERSITY NOTICE*\n*${post.title}*\n(${post.category} - ${post.date})\n\n${post.content}${linkLine}\n\n— ${post.author}`;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: post.title, text: shareText });
+        } catch (_) {}
+      } else {
+        await navigator.clipboard.writeText(shareText);
+        showToast("Notice copied to clipboard for WhatsApp/SMS!");
       }
     };
 
@@ -592,6 +1285,57 @@
     });
 
     document.getElementById("searchInput").addEventListener("input", renderAnnouncements);
+
+    function escapeHtml(str = "") {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeJsArg(str = "") {
+      return str.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    function renderAttachmentHtml(post) {
+      if (!post.attachmentUrl) return "";
+      const safeUrl = escapeHtml(post.attachmentUrl);
+      const safeName = escapeHtml(post.attachmentName || "Official Document");
+      const jsUrl = escapeJsArg(post.attachmentUrl);
+      const jsName = escapeJsArg(post.attachmentName || "kumi-notice-attachment");
+
+      if (post.attachmentType === "pdf") {
+        return `
+          <div class="pdf-attachment">
+            <div class="pdf-meta">
+              <span class="pdf-icon">PDF</span>
+              <span class="pdf-title">${safeName}</span>
+            </div>
+            <div class="attachment-btns">
+              <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+                Open
+              </a>
+              <button type="button" class="btn btn-primary" style="padding: 0.42rem 0.85rem; font-size: 0.8rem;" onclick="downloadAttachment('${jsUrl}', '${jsName}')">
+                Download PDF
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="image-attachment">
+          <img src="${safeUrl}" alt="${safeName}" loading="lazy" onclick="openLightbox('${jsUrl}')" />
+          <div class="media-toolbar">
+            <span class="media-caption">${safeName}</span>
+            <button type="button" class="btn btn-primary" style="padding: 0.38rem 0.8rem; font-size: 0.78rem;" onclick="downloadAttachment('${jsUrl}', '${jsName}')">
+              Download Image
+            </button>
+          </div>
+        </div>
+      `;
+    }
 
     function renderAnnouncements() {
       const feed = document.getElementById("announcementsFeed");
@@ -608,8 +1352,11 @@
         return matchesCat && matchesSearch;
       });
 
+      document.getElementById("noticeCount").textContent =
+        `${filtered.length} ${filtered.length === 1 ? "notice" : "notices"}`;
+
       if (filtered.length === 0) {
-        feed.innerHTML = `<div class="empty-state">No announcements found yet. Sign in as Admin to post the first one!</div>`;
+        feed.innerHTML = `<div class="empty-state">No announcements match your filter. Check back soon or clear your search.</div>`;
         return;
       }
 
@@ -618,21 +1365,26 @@
           (post) => `
           <article class="card ${post.urgent ? "urgent" : ""}">
             <div class="card-header">
-              <div>
-                <span class="badge">${post.category}</span>
+              <div class="badges">
+                <span class="badge" data-cat="${escapeHtml(post.category)}">${escapeHtml(post.category)}</span>
                 ${post.urgent ? `<span class="badge urgent-badge">Urgent</span>` : ""}
               </div>
-              <span class="date">${post.date || ""}</span>
+              <span class="date">${escapeHtml(post.date || "")}</span>
             </div>
-            <h3>${post.title}</h3>
-            <p>${post.content}</p>
+            <h3>${escapeHtml(post.title)}</h3>
+            <div class="card-content">${escapeHtml(post.content)}</div>
+            ${renderAttachmentHtml(post)}
             <div class="card-footer">
-              <span>Posted by: <strong>${post.author}</strong></span>
-              ${
-                currentUser
-                  ? `<button class="btn btn-danger" onclick="deleteAnnouncement('${post.id}')">Delete</button>`
-                  : ""
-              }
+              <span>Posted by: <strong>${escapeHtml(post.author)}</strong></span>
+              <div class="card-actions">
+                <button class="btn btn-ghost" onclick="shareAnnouncement('${post.id}')">Share</button>
+                ${
+                  currentUser
+                    ? `<button class="btn btn-ghost" onclick="editAnnouncement('${post.id}')">Edit</button>
+                       <button class="btn btn-danger" onclick="deleteAnnouncement('${post.id}')">Delete</button>`
+                    : ""
+                }
+              </div>
             </div>
           </article>
         `
