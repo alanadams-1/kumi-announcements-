@@ -1,8 +1,10 @@
 {
+  "id": "./index.html",
   "name": "Kumi University Noticeboard",
   "short_name": "Kumi Notices",
   "description": "Official campus announcements, academic updates, and student notices for Kumi University.",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#111e5c",
   "theme_color": "#1b2f8a",
@@ -18,7 +20,7 @@
       "src": "download.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }
