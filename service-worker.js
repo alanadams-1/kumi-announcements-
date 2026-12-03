@@ -1,4 +1,4 @@
-const CACHE_NAME = "kumi-noticeboard-v1";
+const CACHE_NAME = "kumi-noticeboard-v2";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
@@ -24,11 +24,21 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+
+  const requestUrl = new URL(event.request.url);
+
+  // Let Firebase Firestore, Auth, Storage, and external fonts bypass the SW cache
+  if (requestUrl.origin !== self.location.origin) {
+    return;
+  }
+
   event.respondWith(
     fetch(event.request)
       .then((response) => {
-        const clone = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        if (response && response.status === 200) {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        }
         return response;
       })
       .catch(() => caches.match(event.request))
