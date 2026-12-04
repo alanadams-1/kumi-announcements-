@@ -1,4 +1,4 @@
-const CACHE_NAME = "kumi-noticeboard-v2";
+const CACHE_NAME = "kumi-noticeboard-v3";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
